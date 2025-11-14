@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import connectDb from "./db/connection.js";
 import { app } from "./app.js";
+import userRoutes from "./routes/user.routes.js";
 dotenv.config();
 
 connectDb()
@@ -13,6 +14,12 @@ connectDb()
   .catch((err) => {
     console.log("Phirse try kar :((((", err);
   });
+
+// ROUTES
+app.use("/api/v1/user", userRoutes);
+
+export default app;
+
 
 // const mongoose = require("mongoose");
 // const express = require("express");
